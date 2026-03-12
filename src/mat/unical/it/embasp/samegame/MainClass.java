@@ -94,13 +94,13 @@ public class MainClass {
         
         addModeItem(modeMenu, group, "Solo (No AI)", -1);
         addModeItem(modeMenu, group, "Greedy (Review 1)", 0);
-        addModeItem(modeMenu, group, "Beginner (Random)", 4);
-        
+        addModeItem(modeMenu, group, "DAC - 1 by 4 (Awaaz)", 1); // Using same name for simplici
+        addModeItem(modeMenu, group, "Backtracking (Awaaz)", 2); // Using same name for simplici
+        addModeItem(modeMenu, group, "DAC Siddharth", 3);
+        addModeItem(modeMenu, group, "Backtracking AI only", 4); // Using same name for simplici
         menuBar.add(modeMenu);
-        
         // Options Menu
-        JMenu optionsMenu = new JMenu("Options");
-        
+        JMenu optionsMenu = new JMenu("Options"); 
         JMenuItem sizeItem = new JMenuItem("Set Grid Size...");
         sizeItem.addActionListener(e -> showGridSizeDialog());
         optionsMenu.add(sizeItem);
@@ -411,7 +411,7 @@ public class MainClass {
         
         String algoName = switch(aiMode) {
             case 0 -> "Greedy";
-            case 1 -> "D&C";
+            case 1 -> "D&C";    
             case 2 -> "Backtracking";
             case 3 -> "DP";
             case 4 -> "Beginner";

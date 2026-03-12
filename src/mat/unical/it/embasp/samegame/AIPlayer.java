@@ -16,14 +16,17 @@ public class AIPlayer {
         return new RandomStrategy().getMove(board); // Fallback
     }
 
-    private AIStrategy getStrategy(int mode) {
+    private AIStrategy getStrategy(int mode ) {
         // For Review 1, we only need Greedy Logic.
         // We map other modes to Greedy as well to simplify the presentation
         // or effectively "remove" the complex logic while keeping the UI.
         switch (mode) {
             case 0: return new GreedyStrategy();
-            case 4: return new RandomStrategy(); // Keeping  Random as 'Beginner'
-            default: return new RandomStrategy();
+            case 1:  return new OneByFourDac(); // 1x4 D&C strategy
+            case 2: return new BTAwaaz(); // Backtracking strategy
+            case 3: return new TopKDACStrategy(); // Keeping  Random as 'Beginner'
+            case 4: return new BtOnlyAi();
+            default: return new BTAwaaz(); // Default to Greedy for any other mode
         }
     }
 }
